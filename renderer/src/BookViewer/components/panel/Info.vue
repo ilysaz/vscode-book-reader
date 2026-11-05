@@ -35,23 +35,25 @@
       </dl>
       <section v-if="info.description" class="description">
         <h3>{{ t('info.description') }}</h3>
-        <p>{{ info.description }}</p>
+        <div class="description-content" v-html="descriptionHtml"></div>
       </section>
     </div>
   </el-drawer>
 </template>
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { WarningFilled, Picture } from '@element-plus/icons-vue'
 import { dayjs } from 'element-plus'
 import useDrawerSize from '@/hooks/useDrawerSize'
 import useInfo from '@/hooks/useInfo'
+import sanitizeHtml from '@/utils/sanitizeHtml'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
 const drawerSize = useDrawerSize(400)
 const showInfo = ref(false)
 const info = useInfo()
+const descriptionHtml = computed(() => sanitizeHtml(info.value?.description ?? ''))
 defineProps({ showTrigger: { type: Boolean, default: true } })
 defineExpose({ open: () => (showInfo.value = true) })
 const format = (time) => {
@@ -129,11 +131,40 @@ const format = (time) => {
   font-size: 15px;
 }
 
-.description p {
-  margin: 0;
+.description-content {
   color: var(--el-text-color-regular);
   line-height: 1.7;
+  overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+.description-content :deep(p) {
+  margin: 0 0 8px;
+}
+
+.description-content :deep(p:last-child) {
+  margin-bottom: 0;
+}
+
+.description-content :deep(ul),
+.description-content :deep(ol) {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.description-content :deep(a) {
+  color: var(--el-color-primary);
+}
+
+.description-content :deep(img) {
+  max-width: 100%;
+  height: auto;
+}
+
+.description-content :deep(blockquote) {
+  margin: 8px 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--el-border-color);
 }
 
 .image-slot {

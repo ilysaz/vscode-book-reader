@@ -16,8 +16,105 @@ body.is-sidebar {
   --el-font-size-base: var(--vscode-font-size, 13px);
   --el-font-size-small: var(--vscode-font-size, 13px);
   --el-font-size-extra-small: var(--vscode-font-size, 13px);
+  --el-bg-color: var(--vscode-sideBar-background, var(--vscode-editor-background, #fff));
+  --el-bg-color-overlay: var(--vscode-menu-background, var(--vscode-sideBar-background, var(--vscode-editor-background, #fff)));
+  --el-fill-color-blank: var(--vscode-sideBar-background, var(--vscode-editor-background, #fff));
+  --el-fill-color-light: var(--vscode-list-hoverBackground, var(--vscode-toolbar-hoverBackground, transparent));
+  --el-fill-color: var(--vscode-sideBar-background, var(--vscode-editor-background, #fff));
+  --el-text-color-primary: var(--vscode-sideBar-foreground, var(--vscode-foreground, #333));
+  --el-text-color-regular: var(--vscode-sideBar-foreground, var(--vscode-foreground, #333));
+  --el-text-color-secondary: var(--vscode-descriptionForeground, var(--vscode-sideBar-foreground, #666));
+  --el-text-color-placeholder: var(--vscode-input-placeholderForeground, var(--vscode-descriptionForeground, #999));
+  --el-border-color: var(--vscode-sideBar-border, var(--vscode-panel-border, #d4d4d4));
+  --el-border-color-light: var(--vscode-sideBar-border, var(--vscode-panel-border, #d4d4d4));
+  --el-border-color-lighter: var(--vscode-sideBar-border, var(--vscode-panel-border, #d4d4d4));
+  --el-border-color-extra-light: var(--vscode-sideBar-border, var(--vscode-panel-border, #d4d4d4));
+  --el-color-primary: var(--vscode-button-background, var(--vscode-textLink-foreground, #0e639c));
+  --el-color-primary-light-3: var(--vscode-button-hoverBackground, var(--vscode-textLink-foreground, #1177bb));
+  --el-color-primary-light-5: var(--vscode-focusBorder, var(--vscode-textLink-foreground, #007acc));
+  --el-color-primary-light-7: var(--vscode-focusBorder, var(--vscode-textLink-foreground, #007acc));
+  --el-color-primary-light-8: var(--vscode-focusBorder, var(--vscode-textLink-foreground, #007acc));
+  --el-color-primary-light-9: var(--vscode-list-hoverBackground, var(--vscode-toolbar-hoverBackground, rgba(0, 0, 0, 0.05)));
+  --el-color-primary-dark-2: var(--vscode-button-hoverBackground, var(--vscode-textLink-foreground, #0e639c));
+  --el-color-white: var(--vscode-button-foreground, #fff);
+  --el-drawer-bg-color: var(--vscode-sideBar-background, var(--vscode-editor-background, #fff));
+  --el-overlay-color-lighter: transparent;
+  --el-popup-modal-opacity: 0;
+  --el-input-bg-color: var(--vscode-input-background, var(--vscode-sideBar-background, var(--vscode-editor-background, #fff)));
+  --el-input-text-color: var(--vscode-input-foreground, var(--vscode-sideBar-foreground, var(--vscode-foreground, #333)));
+  --el-input-border-color: var(--vscode-input-border, var(--vscode-sideBar-border, var(--vscode-panel-border, #d4d4d4)));
+  --el-input-hover-border-color: var(--vscode-focusBorder, var(--vscode-sideBar-border, var(--vscode-panel-border, #d4d4d4)));
+  --el-input-focus-border-color: var(--vscode-focusBorder, var(--vscode-sideBar-border, var(--vscode-panel-border, #d4d4d4)));
+  --el-input-placeholder-color: var(--vscode-input-placeholderForeground, var(--vscode-descriptionForeground, #999));
+  --el-input-icon-color: var(--vscode-icon-foreground, var(--vscode-sideBar-foreground, var(--vscode-foreground, #666)));
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: transparent;
+  --el-table-text-color: var(--vscode-sideBar-foreground, var(--vscode-foreground, #333));
+  --el-table-header-text-color: var(--vscode-sideBar-foreground, var(--vscode-foreground, #333));
+  --el-table-border-color: var(--vscode-sideBar-border, var(--vscode-panel-border, #d4d4d4));
+  --el-table-row-hover-bg-color: var(--vscode-list-hoverBackground, var(--vscode-toolbar-hoverBackground, transparent));
+  --el-tree-node-hover-bg-color: var(--vscode-list-hoverBackground, var(--vscode-toolbar-hoverBackground, transparent));
+  --el-tree-text-color: var(--vscode-sideBar-foreground, var(--vscode-foreground, #333));
+  --el-dropdown-menuItem-hover-fill: var(--vscode-menu-selectionBackground, var(--vscode-list-activeSelectionBackground, rgba(0, 0, 0, 0.08)));
+  --el-dropdown-menuItem-hover-color: var(--vscode-menu-selectionForeground, var(--vscode-list-activeSelectionForeground, inherit));
   font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
   font-size: var(--vscode-font-size, 13px);
+}
+
+body.is-sidebar .el-drawer,
+body.is-sidebar .el-drawer__body {
+  background-color: var(--vscode-sideBar-background, var(--vscode-editor-background, #fff));
+  color: var(--vscode-sideBar-foreground, var(--vscode-foreground, #333));
+}
+
+body.is-sidebar .el-drawer__header {
+  color: var(--vscode-sideBar-foreground, var(--vscode-foreground, #333));
+}
+
+body.is-sidebar .el-drawer__close-btn {
+  color: var(--vscode-icon-foreground, var(--vscode-sideBar-foreground, var(--vscode-foreground, #666)));
+}
+
+body.is-sidebar .el-overlay {
+  background-color: transparent;
+}
+
+body.is-sidebar .el-dropdown__popper.el-popper {
+  background: var(--vscode-menu-background, var(--vscode-sideBar-background, var(--vscode-editor-background, #fff)));
+  border-color: var(--vscode-menu-border, var(--vscode-sideBar-border, var(--vscode-panel-border, #d4d4d4)));
+  color: var(--vscode-menu-foreground, var(--vscode-sideBar-foreground, var(--vscode-foreground, #333)));
+}
+
+body.is-sidebar .el-dropdown__popper .el-popper__arrow::before {
+  background: var(--vscode-menu-background, var(--vscode-sideBar-background, var(--vscode-editor-background, #fff)));
+  border-color: var(--vscode-menu-border, var(--vscode-sideBar-border, var(--vscode-panel-border, #d4d4d4)));
+}
+
+body.is-sidebar .el-dropdown-menu {
+  background: transparent;
+}
+
+body.is-sidebar .el-dropdown-menu__item {
+  color: var(--vscode-menu-foreground, var(--vscode-sideBar-foreground, var(--vscode-foreground, #333)));
+}
+
+body.is-sidebar .el-dropdown-menu__item:not(.is-disabled):hover,
+body.is-sidebar .el-dropdown-menu__item:focus {
+  background: var(--vscode-menu-selectionBackground, var(--vscode-list-activeSelectionBackground, rgba(0, 0, 0, 0.08)));
+  color: var(--vscode-menu-selectionForeground, var(--vscode-list-activeSelectionForeground, inherit));
+}
+
+body.is-sidebar .el-tree {
+  background: transparent;
+  color: var(--vscode-sideBar-foreground, var(--vscode-foreground, #333));
+}
+
+body.is-sidebar .el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: transparent;
+  background: transparent;
 }
 #app {
   width: 100%;

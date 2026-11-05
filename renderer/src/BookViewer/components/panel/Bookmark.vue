@@ -1,5 +1,5 @@
 <template>
-	<el-icon class="bookmark-icon" :title="t('bookmark.title')" @click="showBookmark = true" color="#ccc">
+	<el-icon v-if="showTrigger" class="bookmark-icon" :title="t('bookmark.title')" @click="showBookmark = true" color="#ccc">
 		<CollectionTag />
 	</el-icon>
 	<el-drawer resizable v-model="showBookmark" :title="t('bookmark.title')" :with-header="false" :size="drawerSize">
@@ -29,6 +29,8 @@ const { t } = useI18n()
 const drawerSize = useDrawerSize(400)
 const showBookmark = ref(false)
 const bookInfo = useInfo()
+defineProps({ showTrigger: { type: Boolean, default: true } })
+defineExpose({ open: () => (showBookmark.value = true) })
 
 const addBookmark = () => {
 	const { lastLocation } = rendition.value

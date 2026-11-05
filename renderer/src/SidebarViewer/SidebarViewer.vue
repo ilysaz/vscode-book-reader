@@ -2,17 +2,24 @@
   <div v-if="url" :style="style">
     <book-view :style="bookStyle" :url="url" :getRendition="(val) => (rendition = val)"
       :initOption="{ lastLocation: info!.lastLocation }" />
-    <!-- menu tree -->
-    <el-icon class="menu-icon" color="#ccc" @click="expand = true">
-      <Expand />
-    </el-icon>
-    <el-drawer v-model="expand" direction="ltr" :title="t('reader.toc')" resizable style="min-width: 200px"
+    <!-- left toolbar -->
+    <div class="left-toolbar">
+      <el-icon :title="t('reader.toc')" @click="expand = true">
+        <Expand />
+      </el-icon>
+      <el-icon :title="t('search.title')" @click="search?.open()">
+        <SearchIcon />
+      </el-icon>
+    </div>
+    <el-drawer v-model="expand" direction="ltr" :title="t('reader.toc')" resizable :size="drawerSize"
       header-class="toc-header">
       <el-tree :data="toc" :props="{ children: 'subitems' }" @node-click="onNodeClick" class="tree" node-key="id"
         :current-node-key="currentToc" highlight-current>
       </el-tree>
     </el-drawer>
-    <Panel compact show-close show-voice-trigger @close="close" />
+    <SearchPanel ref="search" :show-trigger="false" direction="ltr" />
+    <Panel compact show-close :show-search="false" :direct-bookmarks="false" :direct-notes="false"
+      @close="close" />
     <!-- footer -->
     <div class="footer" @mouseenter="showSlider = true" @mouseleave="showSlider = false">
       <div v-if="!showSlider" class="chapter">
@@ -46,9 +53,11 @@
 <script setup lang="ts">
 import { BookView } from 'vue-book-reader'
 import { ref, computed } from 'vue'
-import { Back, Expand } from '@element-plus/icons-vue'
+import { Back, Expand, Search as SearchIcon } from '@element-plus/icons-vue'
 import { type UploadFile } from 'element-plus'
 import Panel from '@/BookViewer/components/panel/Panel.vue'
+import SearchPanel from '@/BookViewer/components/panel/Search.vue'
+import useDrawerSize from '@/hooks/useDrawerSize'
 import useStore from '@/hooks/useStore'
 import { rendition, onReady } from '@/hooks/useRendition'
 import useTheme from '@/hooks/useTheme'
@@ -68,6 +77,8 @@ const { url, addBook, closeBook } = useStore()
 const info = useInfo()
 const toc = useToc()
 const expand = ref(false)
+const drawerSize = useDrawerSize(400)
+const search = ref<{ open: () => void }>()
 const { progress, changeProgress, labelFromPercentage, goBack } = useProgress()
 const chapter = useChapter()
 const { theme } = useTheme()
@@ -169,16 +180,22 @@ onReady(() => {
   }
 }
 
-.menu-icon {
+.left-toolbar {
   position: absolute;
   z-index: 5;
   top: 5px;
   left: 5px;
+  display: flex;
+  gap: 8px;
+  color: var(--vscode-icon-foreground, #ccc);
+}
+
+.left-toolbar .el-icon {
   cursor: pointer;
 }
 
-.menu-icon:hover {
-  color: #409efc;
+.left-toolbar .el-icon:hover {
+  color: var(--vscode-focusBorder, #409efc);
 }
 
 // toc

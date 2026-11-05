@@ -1,5 +1,5 @@
 <template>
-  <el-icon class="note-icon" color="#ccc" :title="t('note.title')" @click="showNotes = true">
+  <el-icon v-if="showTrigger" class="note-icon" color="#ccc" :title="t('note.title')" @click="showNotes = true">
     <Notebook />
   </el-icon>
   <el-drawer v-model="showNotes" resizable :title="t('note.title')" :with-header="false" :size="drawerSize">
@@ -32,6 +32,8 @@ const { t } = useI18n()
 const drawerSize = useDrawerSize(400)
 const showNotes = ref(false)
 const bookInfo = useInfo()
+defineProps({ showTrigger: { type: Boolean, default: true } })
+defineExpose({ open: () => (showNotes.value = true) })
 const notes = computed(() =>
   (bookInfo.value?.highlights || []).filter((highlight) => highlight.note.trim())
 )
