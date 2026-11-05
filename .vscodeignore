@@ -2,6 +2,8 @@
 src/**
 renderer/**
 .github/**
+out/**
+node_modules_broken/**
 .gitignore
 
 **/tsconfig.json

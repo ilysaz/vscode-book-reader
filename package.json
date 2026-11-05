@@ -103,6 +103,12 @@
             "filenamePattern": "*.fb2"
           },
           {
+            "filenamePattern": "*.fb2.zip"
+          },
+          {
+            "filenamePattern": "*.fbz"
+          },
+          {
             "filenamePattern": "*.cbz"
           },
           {

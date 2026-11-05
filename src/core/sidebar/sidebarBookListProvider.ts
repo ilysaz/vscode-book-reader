@@ -83,7 +83,20 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
   private folder: vscode.Uri | undefined
 
   // 支持的电子书扩展名
-  private readonly supportedExtensions = ['.epub', '.mobi', '.azw3', '.pdf', '.fk8', '.fb2', '.cbz', '.txt']
+  private readonly supportedExtensions = [
+    '.epub',
+    '.mobi',
+    '.azw3',
+    '.pdf',
+    '.fk8',
+    '.fb2',
+    '.fbz',
+    '.cbz',
+    '.txt',
+  ]
+
+  // 含 FB2 的压缩包使用复合扩展名，path.extname 只会返回 .zip
+  private readonly supportedCompoundExtensions = ['.fb2.zip']
 
   constructor() {
     const config = vscode.workspace.getConfiguration('book-reader')
@@ -168,8 +181,12 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
 
         if (type !== vscode.FileType.File) continue
 
-        const ext = path.extname(name).toLowerCase()
-        if (this.supportedExtensions.includes(ext)) {
+        // 检查扩展名是否支持；.fb2.zip 需要按复合扩展名单独判断
+        const lowerName = name.toLowerCase()
+        const isSupported =
+          this.supportedExtensions.includes(path.extname(lowerName)) ||
+          this.supportedCompoundExtensions.some((suffix) => lowerName.endsWith(suffix))
+        if (isSupported) {
           const fileUri = vscode.Uri.joinPath(folder, name)
 
           books.push({

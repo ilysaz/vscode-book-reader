@@ -5,6 +5,7 @@ export default {
     delete: '删除',
     back: '返回',
     more: '更多功能',
+    close: '关闭',
     selectFile: '选择文件',
   },
   search: {

@@ -3,7 +3,7 @@
   <el-icon v-if="showTrigger" class="setting-icon" color="#ccc" :title="t('settings.title')" @click="setting = true">
     <Setting />
   </el-icon>
-  <el-drawer v-model="setting" resizable :title="t('settings.title')" :with-header="false" :size="isVscode ? 460 : 420">
+  <el-drawer v-model="setting" resizable :title="t('settings.title')" :with-header="false" :size="drawerSize">
     <el-tabs v-model="activeTab" class="setting-tabs">
       <el-tab-pane :label="t('settings.reading')" name="reading">
         <section class="setting-section">
@@ -29,6 +29,7 @@
 <script setup>
 import { ref } from 'vue'
 import { Setting } from '@element-plus/icons-vue'
+import useDrawerSize from '@/hooks/useDrawerSize'
 import useVscode from '@/hooks/useVscode'
 import TextStyle from './TextStyle.vue'
 import EnhancedFunctionality from './EnhancedFunctionality.vue'
@@ -37,7 +38,7 @@ import Image from './Image.vue'
 import { useI18n } from 'vue-i18n'
 const vscode = useVscode()
 const { t } = useI18n()
-const isVscode = ref(vscode ? true : false)
+const drawerSize = useDrawerSize(vscode ? 460 : 420)
 const setting = ref(false)
 const activeTab = ref('reading')
 defineProps({ showTrigger: { type: Boolean, default: true } })

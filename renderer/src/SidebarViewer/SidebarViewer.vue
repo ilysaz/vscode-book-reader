@@ -12,14 +12,7 @@
         :current-node-key="currentToc" highlight-current>
       </el-tree>
     </el-drawer>
-    <div class="operation-group">
-      <el-icon class="voice" :color="isReading ? '#409efc' : '#ccc'" @click="isReading = !isReading">
-        <Headset />
-      </el-icon>
-      <el-icon class="close" color="#ccc" @click="close">
-        <Close />
-      </el-icon>
-    </div>
+    <Panel compact show-close show-voice-trigger @close="close" />
     <!-- footer -->
     <div class="footer" @mouseenter="showSlider = true" @mouseleave="showSlider = false">
       <div v-if="!showSlider" class="chapter">
@@ -45,7 +38,7 @@
   <!-- import -->
   <div v-else class="import-file">
     <el-upload class="select-button" :on-change="onchange" :auto-upload="false"
-      accept=".epub,.mobi,.fk8,.azw3,.fb2,.cbz,.pdf,.txt" :show-file-list="false">
+      accept=".epub,.mobi,.fk8,.azw3,.fb2,.fb2.zip,.fbz,.cbz,.pdf,.txt" :show-file-list="false">
       <el-button type="primary">{{ t('common.selectFile') }}</el-button>
     </el-upload>
   </div>
@@ -53,8 +46,9 @@
 <script setup lang="ts">
 import { BookView } from 'vue-book-reader'
 import { ref, computed } from 'vue'
-import { Headset, Close, Back, Expand, } from '@element-plus/icons-vue'
+import { Back, Expand } from '@element-plus/icons-vue'
 import { type UploadFile } from 'element-plus'
+import Panel from '@/BookViewer/components/panel/Panel.vue'
 import useStore from '@/hooks/useStore'
 import { rendition, onReady } from '@/hooks/useRendition'
 import useTheme from '@/hooks/useTheme'
@@ -65,7 +59,6 @@ import useInfo from '@/hooks/useInfo'
 import '@/hooks/useKeyboard'
 import localforage from 'localforage'
 import useDisguise, { bindDisguiseToRendition } from '@/hooks/useDisguise'
-import useTTS from '@/hooks/useTTS'
 import useFootnote from '@/hooks/useFootnote'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
@@ -79,7 +72,6 @@ const { progress, changeProgress, labelFromPercentage, goBack } = useProgress()
 const chapter = useChapter()
 const { theme } = useTheme()
 const showSlider = ref(false)
-const { isReading } = useTTS()
 useFootnote()
 
 const close = () => {
@@ -176,28 +168,15 @@ onReady(() => {
   }
 }
 
-.menu-icon,
-.operation-group {
+.menu-icon {
   position: absolute;
   z-index: 5;
   top: 5px;
-  right: 5px;
-  display: flex;
-  gap: 5px;
-
-  .close,
-  .voice {
-    cursor: pointer;
-  }
-}
-
-.menu-icon {
   left: 5px;
+  cursor: pointer;
 }
 
-
-.menu-icon:hover,
-.close-icon:hover {
+.menu-icon:hover {
   color: #409efc;
 }
 

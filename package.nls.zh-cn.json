@@ -1,6 +1,6 @@
 {
   "extension.displayName": "电子书阅读器",
-  "extension.description": "在 VS Code 中阅读 EPUB、MOBI、AZW3、PDF、FK8、FB2、CBZ 和 TXT 电子书。",
+  "extension.description": "在 VS Code 中阅读 EPUB、MOBI、AZW3、PDF、FK8、FB2、FB2.ZIP、FBZ、CBZ 和 TXT 电子书。",
   "command.openFile": "电子书阅读器",
   "command.openBook": "打开书籍",
   "command.selectBookFolder": "选择书籍文件夹",

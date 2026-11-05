@@ -3,7 +3,7 @@
   <el-icon v-if="showTrigger" class="setting-icon" color="#ccc" :title="t('info.title')" @click="showInfo = true">
     <WarningFilled />
   </el-icon>
-  <el-drawer v-model="showInfo" resizable :title="t('info.title')" :with-header="false" :size="400">
+  <el-drawer v-model="showInfo" resizable :title="t('info.title')" :with-header="false" :size="drawerSize">
     <div v-if="info" class="information">
       <el-image class="cover" :src="info.cover" :alt="info.title" :preview-src-list="[info.cover]" fit="cover">
         <template #error>
@@ -44,10 +44,12 @@
 import { ref } from 'vue'
 import { WarningFilled, Picture } from '@element-plus/icons-vue'
 import { dayjs } from 'element-plus'
+import useDrawerSize from '@/hooks/useDrawerSize'
 import useInfo from '@/hooks/useInfo'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
+const drawerSize = useDrawerSize(400)
 const showInfo = ref(false)
 const info = useInfo()
 defineProps({ showTrigger: { type: Boolean, default: true } })

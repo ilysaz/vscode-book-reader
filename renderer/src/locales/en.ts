@@ -5,6 +5,7 @@ export default {
     delete: 'Delete',
     back: 'Back',
     more: 'More actions',
+    close: 'Close',
     selectFile: 'Select file',
   },
   search: {

@@ -3,7 +3,7 @@
   <el-icon class="setting-icon" :title="t('search.title')" @click="searching = true" color="#ccc">
     <Search />
   </el-icon>
-  <el-drawer v-model="searching" resizable :title="t('search.title')" :with-header="false" :size="400">
+  <el-drawer v-model="searching" resizable :title="t('search.title')" :with-header="false" :size="drawerSize">
     <el-input clearable v-model="searchText" size="small" width="300" :placeholder="t('search.placeholder')"
       :suffix-icon="searchText ? '' : Search" @keyup.enter="search" class="search" />
     <el-table :key="searchResult.length" :show-header="false" :data="searchResult" @cell-click="onNodeClick"
@@ -20,10 +20,12 @@
 <script setup lang="ts">
 import { Search } from '@element-plus/icons-vue'
 import useSearch from '@/hooks/useSearch'
+import useDrawerSize from '@/hooks/useDrawerSize'
 import { rendition } from '@/hooks/useRendition'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
+const drawerSize = useDrawerSize(400)
 const { searching, searchText, searchingLoading, searchResult, search } = useSearch()
 
 const onNodeClick = (item) => {

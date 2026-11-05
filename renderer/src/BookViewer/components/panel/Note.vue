@@ -2,7 +2,7 @@
   <el-icon class="note-icon" color="#ccc" :title="t('note.title')" @click="showNotes = true">
     <Notebook />
   </el-icon>
-  <el-drawer v-model="showNotes" resizable :title="t('note.title')" :with-header="false" :size="400">
+  <el-drawer v-model="showNotes" resizable :title="t('note.title')" :with-header="false" :size="drawerSize">
     <div class="note-header">{{ t('note.title') }}</div>
     <el-empty v-if="notes.length === 0" :description="t('note.empty')" />
     <div v-else class="note-list">
@@ -24,10 +24,12 @@ import { computed, ref } from 'vue'
 import { Notebook } from '@element-plus/icons-vue'
 import { dayjs } from 'element-plus'
 import { rendition } from '@/hooks/useRendition'
+import useDrawerSize from '@/hooks/useDrawerSize'
 import useInfo, { type Highlight } from '@/hooks/useInfo'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
+const drawerSize = useDrawerSize(400)
 const showNotes = ref(false)
 const bookInfo = useInfo()
 const notes = computed(() =>

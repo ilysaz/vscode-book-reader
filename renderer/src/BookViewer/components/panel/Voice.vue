@@ -2,7 +2,7 @@
     <el-icon v-if="showTrigger" class="voice-icon" :title="t('voice.title')" @click="showVoice = true" color="#ccc">
         <Headset />
     </el-icon>
-    <el-drawer resizable v-model="showVoice" :title="t('voice.title')" :with-header="false" :size="400">
+    <el-drawer resizable v-model="showVoice" :title="t('voice.title')" :with-header="false" :size="drawerSize">
         <el-form-item :label="t('voice.textToSpeech')">
             <el-switch v-model="isReading" />
         </el-form-item>
@@ -32,10 +32,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Headset } from '@element-plus/icons-vue'
+import useDrawerSize from '@/hooks/useDrawerSize'
 import useTTS from '@/hooks/useTTS'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
+const drawerSize = useDrawerSize(400)
 const { isReading, ttsConfig, engineList, edgeVoiceOptions, systemVoiceList } = useTTS()
 const showVoice = ref<boolean>(false)
 defineProps({ showTrigger: { type: Boolean, default: true } })

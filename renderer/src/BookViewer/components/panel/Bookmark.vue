@@ -2,7 +2,7 @@
 	<el-icon class="bookmark-icon" :title="t('bookmark.title')" @click="showBookmark = true" color="#ccc">
 		<CollectionTag />
 	</el-icon>
-	<el-drawer resizable v-model="showBookmark" :title="t('bookmark.title')" :with-header="false" :size="400">
+	<el-drawer resizable v-model="showBookmark" :title="t('bookmark.title')" :with-header="false" :size="drawerSize">
 		<el-text size="large">
 			{{ t('bookmark.title') }}
 			<el-button size="small" :icon="Plus" :title="t('bookmark.add')" circle @click="addBookmark" />
@@ -22,9 +22,11 @@
 import { ref } from 'vue'
 import { Plus, Close, CollectionTag } from '@element-plus/icons-vue'
 import { rendition } from '@/hooks/useRendition'
+import useDrawerSize from '@/hooks/useDrawerSize'
 import useInfo, { type Bookmark } from '@/hooks/useInfo'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
+const drawerSize = useDrawerSize(400)
 const showBookmark = ref(false)
 const bookInfo = useInfo()
 

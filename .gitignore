@@ -2,6 +2,7 @@ out
 dist
 renderer/dist
 node_modules
+node_modules_broken
 .vscode-test/
 *.vsix
 stats*.html
