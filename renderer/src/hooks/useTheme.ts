@@ -42,6 +42,8 @@ const styles = getComputedStyle(document?.documentElement)
 
 const vscodeBackgroundColor = styles.getPropertyValue('--vscode-editor-background')
 const vscodeTextColor = styles.getPropertyValue('--vscode-editor-foreground')
+const vscodeFontFamily = styles.getPropertyValue('--vscode-font-family').trim()
+const vscodeFontSize = parseFloat(styles.getPropertyValue('--vscode-font-size')) || 13
 
 const defaultBackgroundColor = vscodeBackgroundColor ? hexToRgba(vscodeBackgroundColor, 100) : 'rgba(255,255,255,1)'
 const defaultTextColor = vscodeTextColor ? hexToRgba(vscodeTextColor, 100) : 'rgba(0,0,0,1)'
@@ -82,14 +84,23 @@ const getCSS = ({
   textAlign,
   lineHeight,
   grayscale,
-}: Theme) => `
+}: Theme) => {
+  const themeFontFamily =
+    isSidebar.value && fontFamily === 'invalid-hack' && vscodeFontFamily
+      ? vscodeFontFamily
+      : fontFamily
+  const themeFontSize = isSidebar.value
+    ? `${(vscodeFontSize * fontSize) / 100}px`
+    : `${fontSize}%`
+
+  return `
   @namespace epub "http://www.idpf.org/2007/ops";
   html {
     filter: ${grayscale ? 'grayscale(100%)' : 'none'};
     --theme-text-color: ${textColor};
     --theme-bg-color: ${backgroundColor};
-    --theme-font-family: ${fontFamily};
-    --theme-font-size: ${fontSize}%;
+    --theme-font-family: ${themeFontFamily};
+    --theme-font-size: ${themeFontSize};
     --theme-writing-mode: ${writingMode || ''};
     --theme-text-align: ${textAlign};
     --theme-line-height: ${lineHeight};
@@ -105,13 +116,13 @@ const getCSS = ({
   }
   * {
     line-height: ${lineHeight}em !important;
-    font-family: ${fontFamily} !important;
+    font-family: ${themeFontFamily} !important;
   }
   h1, h2, h3, h4, h5,p, li, blockquote, dd, div, font {
     ${textColor ? 'color: var(--theme-text-color, transparent) !important;' : ''}
     ${backgroundColor ? 'background: var(--theme-bg-color, transparent) !important;' : ''}
-    ${fontFamily ? 'font-family: var(--theme-font-family) !important;' : ''}
-    ${fontSize ? 'font-size: var(--theme-font-size) !important;' : ''}
+    ${themeFontFamily ? 'font-family: var(--theme-font-family) !important;' : ''}
+    ${themeFontSize ? 'font-size: var(--theme-font-size) !important;' : ''}
     ${writingMode ? 'writing-mode: var(--theme-writing-mode) !important;' : ''}
     ${lineHeight ? 'line-height: var(--theme-line-height) !important;' : ''}
     ${textAlign ? 'text-align: var(--theme-text-align) !important;' : ''}
@@ -137,6 +148,7 @@ const getCSS = ({
     display: none;
   }
 `
+}
 
 const updatedTheme = (newTheme: Theme) => {
   if (!rendition.value) {
@@ -163,6 +175,11 @@ watch(theme, updatedTheme, {
 })
 
 watch(() => theme.value.opacity, updateThemeOpacity)
+
+watch(isSidebar, () => {
+  if (!rendition.value) return
+  rendition.value.renderer?.setStyles?.(getCSS(toRaw(theme.value)))
+})
 
 onReady(() => {
   const rawTheme = toRaw(theme.value)

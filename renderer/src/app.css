@@ -10,6 +10,15 @@ body {
   height: 100%;
   width: 100%;
 }
+
+body.is-sidebar {
+  --el-font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --el-font-size-base: var(--vscode-font-size, 13px);
+  --el-font-size-small: var(--vscode-font-size, 13px);
+  --el-font-size-extra-small: var(--vscode-font-size, 13px);
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+}
 #app {
   width: 100%;
   height: 100%;

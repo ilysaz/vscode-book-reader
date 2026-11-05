@@ -144,7 +144,8 @@ onReady(() => {
   }
 
   .chapter {
-    font-size: 14px;
+    font-size: var(--vscode-font-size, 13px);
+    font-family: var(--vscode-font-family, inherit);
     display: flex;
     align-items: center;
     overflow: hidden;
