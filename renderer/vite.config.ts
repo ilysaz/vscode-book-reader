@@ -29,6 +29,13 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, 'src'),
     },
   },
+  css: {
+    preprocessorOptions: {
+      // Используем JS-реализацию sass, чтобы сборка не зависела от нативного
+      // dart-бинаря (sass-embedded не запускается на NixOS).
+      scss: { api: 'modern' },
+    },
+  },
   build: {
     copyPublicDir: false,
   },

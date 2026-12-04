@@ -2,12 +2,12 @@
   "name": "vscode-book-reader",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "publisher": "lindacong",
+  "publisher": "ilysaz",
   "version": "1.5.6",
   "icon": "renderer/public/logo.png",
   "license": "MIT",
   "repository": {
-    "url": "https://github.com/jinhuan138/vscode-book-reader.git",
+    "url": "https://github.com/ilysaz/vscode-book-reader.git",
     "type": "git"
   },
   "engines": {
@@ -25,8 +25,8 @@
     "cbz",
     "fb2"
   ],
-  "homepage": "https://jinhuan138.github.io/vscode-book-reader",
-  "bugs": "https://github.com/jinhuan138/vscode-book-reader/issues",
+  "homepage": "https://github.com/ilysaz/vscode-book-reader",
+  "bugs": "https://github.com/ilysaz/vscode-book-reader/issues",
   "categories": [
     "Other"
   ],
@@ -161,7 +161,10 @@
     "dev": "pnpm -F ./renderer dev",
     "build": "pnpm compile && pnpm -F ./renderer build",
     "preview": "pnpm -F ./renderer preview",
-    "package": "pnpm vsce package",
+    "package": "vsce package",
+    "publish:ovsx": "ovsx publish",
+    "publish:vsce": "vsce publish",
+    "publish:all": "pnpm build && pnpm package && pnpm publish:ovsx && pnpm publish:vsce",
     "compile": "pnpm -F ./renderer exec vite build --config vite.extension.config.ts",
     "test": "vscode-test"
   },
@@ -173,7 +176,9 @@
     "@typescript-eslint/parser": "^7.18.0",
     "@vscode/test-cli": "^0.0.15",
     "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
     "eslint": "^8.57.1",
+    "ovsx": "^1.4.0",
     "typescript": "^6.0.3"
   },
   "dependencies": {
@@ -188,6 +193,9 @@
   "pnpm": {
     "patchedDependencies": {
       "node-edge-tts@1.2.12": "patches/node-edge-tts@1.2.12.patch"
+    },
+    "overrides": {
+      "sass-embedded": "npm:sass@^1.103.1"
     }
   }
 }
