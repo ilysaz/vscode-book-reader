@@ -78,7 +78,7 @@ export class SidebarViewerProvider implements vscode.WebviewViewProvider {
                 canSelectFiles: false,
                 canSelectFolders: true,
                 canSelectMany: false,
-                openLabel: 'Select Img Save Folder',
+                openLabel: vscode.l10n.t('Select Img Save Folder'),
               })
               folder = selected?.[0]
               if (!folder) return

@@ -4,6 +4,7 @@
       <el-select v-model="appLocale" style="width: 100%">
         <el-option :label="t('settings.english')" value="en" />
         <el-option :label="t('settings.chinese')" value="zh-CN" />
+        <el-option :label="t('settings.russian')" value="ru" />
       </el-select>
     </el-form-item>
     <el-form-item :label="t('settings.grayscale')">

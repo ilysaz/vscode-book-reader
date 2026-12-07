@@ -77,6 +77,7 @@ export default {
     language: '界面语言',
     english: 'English',
     chinese: '简体中文',
+    russian: 'Русский',
     writingMode: '文字方向',
     horizontal: '横排',
     vertical: '竖排',

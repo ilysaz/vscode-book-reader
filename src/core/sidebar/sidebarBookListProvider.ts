@@ -143,14 +143,16 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
         canSelectFiles: false,
         canSelectFolders: true,
         canSelectMany: false,
-        openLabel: 'Select Book Folder',
-        title: 'Choose Book Storage Directory',
+        openLabel: vscode.l10n.t('Select Book Folder'),
+        title: vscode.l10n.t('Choose Book Storage Directory'),
         defaultUri,
       })
       .then((uris) => {
         if (uris && uris.length > 0) {
           this.folder = uris[0]
-          vscode.window.showInformationMessage(`Book folder set to: ${this.folder.fsPath}`)
+          vscode.window.showInformationMessage(
+            vscode.l10n.t('Book folder set to: {0}', this.folder.fsPath),
+          )
           const config = vscode.workspace.getConfiguration('book-reader')
           config.update('bookFolderPath', this.folder.fsPath, vscode.ConfigurationTarget.Global)
           this.getBookList()
@@ -210,7 +212,7 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
       )
     } catch (error: unknown) {
       console.error('Failed to read the book folder', error)
-      vscode.window.showErrorMessage(`Failed to read book directory: ${error}`)
+      vscode.window.showErrorMessage(vscode.l10n.t('Failed to read book directory: {0}', String(error)))
       return []
     }
   }
@@ -261,7 +263,7 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
     // Refresh the file list
     const refreshBookListCmd = vscode.commands.registerCommand('book-reader.refreshBookList', () => {
       this.getBookList()
-      vscode.window.showInformationMessage('Book list refreshed')
+      vscode.window.showInformationMessage(vscode.l10n.t('Book list refreshed'))
     })
 
     context.subscriptions.push(

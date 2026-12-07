@@ -1,0 +1,11 @@
+{
+  "Select Img Save Folder": "Выберите папку для сохранения изображений",
+  "Select Book Folder": "Выбрать папку с книгами",
+  "Choose Book Storage Directory": "Выберите каталог хранения книг",
+  "Book folder set to: {0}": "Папка книг: {0}",
+  "Failed to read book directory: {0}": "Не удалось прочитать папку книг: {0}",
+  "Book list refreshed": "Список книг обновлён",
+  "Network connection failed": "Не удалось подключиться к сети",
+  "Unknown Edge TTS error": "Неизвестная ошибка Edge TTS",
+  "Edge TTS requests are rate limited (HTTP 429). Please try again later.": "Слишком частые запросы к Edge TTS (HTTP 429). Попробуйте позже."
+}

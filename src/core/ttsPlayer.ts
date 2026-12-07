@@ -1,13 +1,14 @@
+import * as vscode from 'vscode'
 import { EdgeTTS } from 'node-edge-tts'
 
 function getErrorMessage(error: unknown): string {
     if (error instanceof AggregateError) {
         const details = error.errors.map((detail: unknown) => getErrorMessage(detail)).join('; ')
-        return details || error.message || 'Network connection failed'
+        return details || error.message || vscode.l10n.t('Network connection failed')
     }
     if (error instanceof Error) return error.message || error.name
     if (typeof error === 'string') return error
-    return 'Unknown Edge TTS error'
+    return vscode.l10n.t('Unknown Edge TTS error')
 }
 
 function speedToRate(speed: number): string {
@@ -17,7 +18,8 @@ function speedToRate(speed: number): string {
 
 type SpeechAudio = { audio: ArrayBuffer; words: { text: string; start: number }[] }
 
-const RATE_LIMIT_MESSAGE = 'Edge TTS requests are rate limited (HTTP 429). Please try again later.'
+const rateLimitMessage = () =>
+    vscode.l10n.t('Edge TTS requests are rate limited (HTTP 429). Please try again later.')
 const AUDIO_CACHE_TTL_MS = 30000
 let rateLimitedUntil = 0
 const pendingAudio = new Map<string, Promise<SpeechAudio>>()
@@ -35,7 +37,7 @@ export async function synthesizeAudio(
     if (cachedAudio?.key === key) return cachedAudio.speech
     const pending = pendingAudio.get(key)
     if (pending) return pending
-    if (Date.now() < rateLimitedUntil) throw new Error(RATE_LIMIT_MESSAGE)
+    if (Date.now() < rateLimitedUntil) throw new Error(rateLimitMessage())
 
     const request = requestAudio(text, voice, speed).then(speech => {
         if (cachedAudio) clearTimeout(cachedAudio.expiry)
@@ -68,7 +70,7 @@ async function requestAudio(text: string, voice: string, speed: number): Promise
         const message = getErrorMessage(error)
         if (/Unexpected server response:\s*429\b/i.test(message)) {
             rateLimitedUntil = Date.now() + 2000
-            throw new Error(RATE_LIMIT_MESSAGE)
+            throw new Error(rateLimitMessage())
         }
         if (error instanceof Error && error.message === message) throw error
         throw new Error(message, { cause: error })

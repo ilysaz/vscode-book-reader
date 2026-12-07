@@ -77,6 +77,7 @@ export default {
     language: 'Language',
     english: 'English',
     chinese: '简体中文',
+    russian: 'Русский',
     writingMode: 'Writing mode',
     horizontal: 'Horizontal',
     vertical: 'Vertical',

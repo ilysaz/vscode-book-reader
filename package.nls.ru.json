@@ -1,0 +1,16 @@
+{
+  "extension.displayName": "Book Reader",
+  "extension.description": "Чтение книг EPUB, MOBI, AZW3, PDF, FK8, FB2, FB2.ZIP, FBZ, CBZ и TXT в VS Code.",
+  "command.openFile": "Book Reader",
+  "command.openBook": "Открыть книгу",
+  "command.selectBookFolder": "Выбрать папку с книгами",
+  "command.openBookInSidebar": "Открыть на боковой панели",
+  "command.refreshBookList": "Обновить список книг",
+  "view.container": "Book Reader",
+  "view.bookList": "Список книг",
+  "view.readerSidebar": "Панель читалки",
+  "editor.displayName": "Book Reader",
+  "configuration.title": "Book Reader",
+  "configuration.bookFolderPath": "Путь к папке с книгами",
+  "configuration.alwaysDisguiseTabTitle": "Всегда маскировать заголовок вкладки редактора при включённой маскировке под код"
+}
