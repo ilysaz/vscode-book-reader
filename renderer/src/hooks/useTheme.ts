@@ -45,6 +45,47 @@ const vscodeTextColor = styles.getPropertyValue('--vscode-editor-foreground')
 const vscodeFontFamily = styles.getPropertyValue('--vscode-font-family').trim()
 const vscodeFontSize = parseFloat(styles.getPropertyValue('--vscode-font-size')) || 13
 
+// 读取 VS Code 主题变量（webview 注入到 :root）。延迟读取，保证主题切换后仍然拿到当前值。
+const readVscodeVar = (name: string) =>
+  getComputedStyle(document?.documentElement)
+    .getPropertyValue(name)
+    .trim()
+
+const vscodeSidebarTextColor = () =>
+  readVscodeVar('--vscode-sideBar-foreground') ||
+  readVscodeVar('--vscode-foreground') ||
+  readVscodeVar('--vscode-editor-foreground')
+
+const vscodeSidebarBackgroundColor = () =>
+  readVscodeVar('--vscode-sideBar-background') || readVscodeVar('--vscode-editor-background')
+
+const parseColor = (value: string): { r: number; g: number; b: number } | null => {
+  const rgb = /^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i.exec(value)
+  if (rgb) {
+    return { r: parseInt(rgb[1]), g: parseInt(rgb[2]), b: parseInt(rgb[3]) }
+  }
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value)
+  if (!hex) return null
+  const digits = hex[1].length === 3 ? hex[1].replace(/./g, (c) => c + c) : hex[1]
+  const num = parseInt(digits, 16)
+  return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 }
+}
+
+// 是否暗色主题：优先用 VS Code 注入的 vscodeThemeKind，
+// 回退到按侧边栏背景亮度估算（浏览器预览时没有 vscodeThemeKind）。
+const isDarkTheme = () => {
+  const kind = document?.body?.dataset?.vscodeThemeKind ?? ''
+  if (kind) return kind.includes('dark')
+
+  const color = parseColor(vscodeSidebarBackgroundColor())
+  if (!color) return false
+  const [r, g, b] = [color.r, color.g, color.b].map((channel) => {
+    const value = channel / 255
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.5
+}
+
 const defaultBackgroundColor = vscodeBackgroundColor ? hexToRgba(vscodeBackgroundColor, 100) : 'rgba(255,255,255,1)'
 const defaultTextColor = vscodeTextColor ? hexToRgba(vscodeTextColor, 100) : 'rgba(0,0,0,1)'
 
@@ -93,11 +134,17 @@ const getCSS = ({
     ? `${(vscodeFontSize * fontSize) / 100}px`
     : `${fontSize}%`
 
+  // 在侧边栏里书籍内容没有独立背景，书籍默认的黑色文字在暗色主题下不可见，
+  // 因此未设置自定义颜色时继承 VS Code 侧边栏的前景色。
+  const effectiveTextColor = textColor || (isSidebar.value ? vscodeSidebarTextColor() : '')
+  const colorScheme = isDarkTheme() ? 'dark' : 'light'
+
   return `
   @namespace epub "http://www.idpf.org/2007/ops";
   html {
+    color-scheme: ${colorScheme};
     filter: ${grayscale ? 'grayscale(100%)' : 'none'};
-    --theme-text-color: ${textColor};
+    --theme-text-color: ${effectiveTextColor};
     --theme-bg-color: ${backgroundColor};
     --theme-font-family: ${themeFontFamily};
     --theme-font-size: ${themeFontSize};
@@ -108,6 +155,7 @@ const getCSS = ({
   body {
     background: none !important;
     background-color: transparent;
+    ${effectiveTextColor ? 'color: var(--theme-text-color, transparent) !important;' : ''}
   }
   @media (prefers-color-scheme: dark) {
     a:link {
@@ -118,8 +166,8 @@ const getCSS = ({
     line-height: ${lineHeight}em !important;
     font-family: ${themeFontFamily} !important;
   }
-  h1, h2, h3, h4, h5,p, li, blockquote, dd, div, font {
-    ${textColor ? 'color: var(--theme-text-color, transparent) !important;' : ''}
+  h1, h2, h3, h4, h5, p, li, blockquote, dd, dt, div, font, span, td, th, strong, em, b, i, small, code, figcaption {
+    ${effectiveTextColor ? 'color: var(--theme-text-color, transparent) !important;' : ''}
     ${backgroundColor ? 'background: var(--theme-bg-color, transparent) !important;' : ''}
     ${themeFontFamily ? 'font-family: var(--theme-font-family) !important;' : ''}
     ${themeFontSize ? 'font-size: var(--theme-font-size) !important;' : ''}

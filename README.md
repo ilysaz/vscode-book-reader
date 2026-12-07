@@ -1,7 +1,7 @@
 [![License](https://badgen.net/badge/License/MIT/red)](https://github.com/ilysaz/vscode-book-reader/blob/master/LICENSE)
 [![VSCode](https://badgen.net/badge/VSCode/1.88.0+/blue?icon=visualstudio)](https://marketplace.visualstudio.com/items?itemName=ilysaz.vscode-book-reader)
 [![Open VSX](https://img.shields.io/open-vsx/v/ilysaz/vscode-book-reader?label=Open%20VSX)](https://open-vsx.org/extension/ilysaz/vscode-book-reader)
-[![Version](https://badgen.net/badge/Version/1.5.6/orange?icon=git)](https://github.com/ilysaz/vscode-book-reader/releases)
+[![Version](https://badgen.net/badge/Version/1.5.7/orange?icon=git)](https://github.com/ilysaz/vscode-book-reader/releases)
 [![Platform](https://badgen.net/badge/Platform/Windows|MacOS|Linux/purple?icon=windows)](https://github.com/ilysaz/vscode-book-reader)
 
 [![Downloads](https://badgen.net/vs-marketplace/d/ilysaz.vscode-book-reader?label=Downloads&color=blue)](https://marketplace.visualstudio.com/items?itemName=ilysaz.vscode-book-reader)
@@ -36,8 +36,8 @@ codium --install-extension ilysaz.vscode-book-reader
 ### From a VSIX file
 
 ```sh
-code   --install-extension vscode-book-reader-1.5.6.vsix
-codium --install-extension vscode-book-reader-1.5.6.vsix
+code   --install-extension vscode-book-reader-<version>.vsix
+codium --install-extension vscode-book-reader-<version>.vsix
 ```
 
 ## [Demo](https://jinhuan138.github.io/vscode-book-reader/)
