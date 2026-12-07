@@ -1,9 +1,11 @@
 import * as pdfjsLib from 'pdfjs-dist'
 
-// VS Code webview 的文档源是 vscode-webview://，而 asWebviewUri 生成的资源在 vscode-cdn.net 上，
-// 两者不同源。pdf.js 对跨源 workerSrc 会包一层内容为 `await import(跨源URL)` 的 blob worker，
-// 但该 fetch 在 webview 里既不成功也不失败，要干等 30 秒才抛错并回退到主线程解析。
-// 这里把 worker 脚本取回本地生成同源 blob，再经 workerPort 直接交给 pdf.js，绕开 origin 检查。
+// VS Code webview documents are served from vscode-webview://, while asWebviewUri assets live on
+// vscode-cdn.net, so they have different origins. For a cross-origin workerSrc pdf.js wraps the URL in
+// a blob worker containing `await import(crossOriginUrl)`, but inside a webview that fetch neither
+// succeeds nor fails: it hangs for 30 seconds, throws and falls back to parsing on the main thread.
+// Here the worker script is fetched locally into a same-origin blob and handed to pdf.js through
+// workerPort, which bypasses the origin check.
 const workerUrl = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString()
 
 let blobUrlPromise: Promise<string> | null = null
@@ -23,7 +25,7 @@ const getWorkerBlobUrl = () => {
   return blobUrlPromise
 }
 
-// 每次开书都换一个干净的 worker：pdf.js 不允许同一个 port 上存在两个存活的 PDFWorker
+// Use a fresh worker for every book: pdf.js does not allow two live PDFWorker instances on one port
 export const preparePdfWorker = async () => {
   const blobUrl = await getWorkerBlobUrl()
   worker?.terminate()

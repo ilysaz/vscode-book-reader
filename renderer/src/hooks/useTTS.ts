@@ -19,7 +19,8 @@ const MAX_EDGE_CHARS = 600
 function cleanText(text: string): string {
   return text
     .replace(
-      /(?:\s*(?:\[(?:\d{1,4}|[\u4e00-\u9fff]{1,8}|[ivxlcdmIVXLCDM]{1,10})\]|【(?:\d{1,4}|[\u4e00-\u9fff]{1,8})】|（(?:\d{1,4}|[\u4e00-\u9fff]{1,8})）))+/gu,
+      // Strip list markers and numbering: [1], [iv], [1.], and the CJK brackets \u3010\u3011 / \uFF08\uFF09.
+      /(?:\s*(?:\[(?:\d{1,4}|[\u4e00-\u9fff]{1,8}|[ivxlcdmIVXLCDM]{1,10})\]|\u3010(?:\d{1,4}|[\u4e00-\u9fff]{1,8})\u3011|\uFF08(?:\d{1,4}|[\u4e00-\u9fff]{1,8})\uFF09))+/gu,
       '',
     )
     .replace(/\s+/g, ' ')
@@ -41,7 +42,7 @@ function parseSSML(ssml: string) {
       segments.push({ text: sentence, mark })
       return
     }
-    // 单个句子超出请求上限时才硬拆，避免截断 Unicode 字符。
+    // Hard-split only when a single sentence exceeds the request limit, to avoid cutting Unicode characters.
     const characters = Array.from(sentence)
     for (let start = 0; start < characters.length; start += MAX_EDGE_CHARS) {
       const part = characters.slice(start, start + MAX_EDGE_CHARS).join('').trim()
@@ -107,7 +108,7 @@ function getSentenceTimes(batch: Segment[], words: SpeechAudio['words'], duratio
   for (let i = 1; i < anchors.length; i++) {
     const start = anchors[i - 1]
     const end = anchors[i]
-    // 缺失的句子按长度分配相邻时间戳之间的播放时间。
+    // Sentences without timestamps share the playback time between adjacent timestamps according to their length.
     const totalWeight = weights.slice(start.index, end.index).reduce((sum, weight) => sum + weight, 0)
     let elapsedWeight = 0
     for (let index = start.index; index < end.index; index++) {
@@ -164,7 +165,8 @@ const engineList = [
   { label: 'System', value: 'system' },
 ]
 
-// 同一阅读页面共用播放器，避免面板和消息监听各自创建一套朗读状态。
+// A single player is shared per reading page, so the panel and the message listeners
+// do not each create their own read-aloud state.
 export default createGlobalState(() => {
   const vscode = useVscode()
   const isReading = ref(false)
@@ -195,7 +197,7 @@ export default createGlobalState(() => {
       rendition.value?.tts?.setMark(mark)
       return markedRange
     } catch {
-      // 无效标记不影响继续朗读。
+      // Invalid marks do not interrupt playback.
       return undefined
     }
   }
@@ -245,7 +247,7 @@ export default createGlobalState(() => {
         const locate = (target: Range) => {
           Promise.resolve(renderer.scrollToAnchor(target, true)).then(() => {
             if (target === range || settled || segmentIndex !== firstIndex + index || rendition.value !== current) return
-            // 翻页用读到的位置定位，高亮仍覆盖完整句子。
+            // Page turns are located by the spoken position, while the highlight still covers the whole sentence.
             const selection = range.startContainer.ownerDocument?.defaultView?.getSelection()
             if (!selection) return
             selection.removeAllRanges()
@@ -279,7 +281,7 @@ export default createGlobalState(() => {
           if (!context) throw new Error('Speech audio is unavailable')
           const buffer = await context.decodeAudioData(speech.audio)
           if (settled) return
-          if (context.state !== 'running') throw new Error('请点击朗读开关以启用音频播放。')
+          if (context.state !== 'running') throw new Error('Click the read-aloud toggle to enable audio playback.')
 
           const { times, wordPositions } = getSentenceTimes(batch, speech.words, buffer.duration)
           const source = context.createBufferSource()
@@ -378,7 +380,7 @@ export default createGlobalState(() => {
           const hasNextSection = typeof index === 'number' && current.book.sections
             ?.slice(index + 1).some((section: { linear?: string }) => section.linear !== 'no')
           if (hasNextSection) await current.renderer.nextSection()
-          // 成功切章时 load 已取消旧会话；新章的 relocate 负责续读。
+          // After a successful chapter switch load has cancelled the old session; the new chapter's relocate resumes reading.
           if (isCurrent(controller)) isReading.value = false
           return
         }
@@ -394,7 +396,7 @@ export default createGlobalState(() => {
           prefetched = undefined
           if (end < segments.length) {
             const next = prepareBatch(end)
-            // 预取失败时继续播放当前批，轮到下一批再请求一次。
+            // If prefetching fails, keep playing the current batch and request again for the next one.
             prefetched = { ...next, speech: synthesize(next.text).catch(() => undefined) }
           }
         }
@@ -404,9 +406,9 @@ export default createGlobalState(() => {
       }
     } catch (error) {
       if (!isCurrent(controller)) return
-      console.error('[TTS] 朗读失败:', error)
+      console.error('[TTS] Read-aloud failed:', error)
       isReading.value = false
-      ElMessage.warning(`朗读失败：${error instanceof Error ? error.message : String(error)}`)
+      ElMessage.warning(`Read-aloud failed: ${error instanceof Error ? error.message : String(error)}`)
     }
   }
 
@@ -417,13 +419,13 @@ export default createGlobalState(() => {
       return
     }
     if (ttsConfig.value.engine === 'edge') {
-      // 在朗读开关的点击事件里启用音频，合成完成后沿用同一个上下文。
+      // Audio is enabled in the click handler of the read-aloud toggle and reused once synthesis completes.
       try {
         audioContext ??= new AudioContext()
         if (audioContext.state !== 'running') void audioContext.resume().catch(() => {})
       } catch (error) {
         isReading.value = false
-        ElMessage.warning(`朗读失败：${error instanceof Error ? error.message : String(error)}`)
+        ElMessage.warning(`Read-aloud failed: ${error instanceof Error ? error.message : String(error)}`)
         return
       }
     }

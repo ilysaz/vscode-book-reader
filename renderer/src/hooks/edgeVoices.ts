@@ -4,52 +4,53 @@ export interface VoiceNode {
   children?: VoiceNode[]
 }
 
-// Edge ReadAloud TTS 语音列表，已通过免费端点逐个实测（单句合成，15s 超时判定），仅保留可用语音，中文置顶
-// 数据来源: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts
-// 测试时间: 2026-07
+// Edge ReadAloud TTS voice list. Every voice was tested against the free endpoint
+// (single-sentence synthesis with a 15s timeout); only working voices are kept, Chinese first.
+// Source: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts
+// Tested: 2026-07
 export const edgeVoiceOptions: VoiceNode[] = [
   {
     value: 'zh-CN',
-    label: '中文（普通话，简体）',
+    label: 'Chinese (Mandarin, Simplified)',
     children: [
-      { value: 'zh-CN-XiaoxiaoNeural', label: '晓晓 (女声)' },
-      { value: 'zh-CN-XiaoyiNeural', label: '小艺 (女声)' },
-      { value: 'zh-CN-YunxiaNeural', label: '云霞 (男声)' },
-      { value: 'zh-CN-YunxiNeural', label: '云希 (男声)' },
-      { value: 'zh-CN-YunjianNeural', label: '云健 (男声)' },
-      { value: 'zh-CN-YunyangNeural', label: '云扬 (男声)' },
+      { value: 'zh-CN-XiaoxiaoNeural', label: 'Xiaoxiao (female)' },
+      { value: 'zh-CN-XiaoyiNeural', label: 'Xiaoyi (female)' },
+      { value: 'zh-CN-YunxiaNeural', label: 'Yunxia (male)' },
+      { value: 'zh-CN-YunxiNeural', label: 'Yunxi (male)' },
+      { value: 'zh-CN-YunjianNeural', label: 'Yunjian (male)' },
+      { value: 'zh-CN-YunyangNeural', label: 'Yunyang (male)' },
     ],
   },
   {
     value: 'zh-CN-liaoning',
-    label: '中文（东北官话）',
+    label: 'Chinese (Northeastern Mandarin)',
     children: [
-      { value: 'zh-CN-liaoning-XiaobeiNeural', label: '小北 (女声)' },
+      { value: 'zh-CN-liaoning-XiaobeiNeural', label: 'Xiaobei (female)' },
     ],
   },
   {
     value: 'zh-CN-shaanxi',
-    label: '中文（中原官话，陕西）',
+    label: 'Chinese (Central Plains Mandarin, Shaanxi)',
     children: [
-      { value: 'zh-CN-shaanxi-XiaoniNeural', label: '小妮 (女声)' },
+      { value: 'zh-CN-shaanxi-XiaoniNeural', label: 'Xiaoni (female)' },
     ],
   },
   {
     value: 'zh-TW',
-    label: '中文（台湾普通话，繁体）',
+    label: 'Chinese (Taiwan Mandarin, Traditional)',
     children: [
-      { value: 'zh-TW-HsiaoChenNeural', label: '晓珍 (女声)' },
-      { value: 'zh-TW-YunJheNeural', label: '云哲 (男声)' },
-      { value: 'zh-TW-HsiaoYuNeural', label: '晓雨 (女声)' },
+      { value: 'zh-TW-HsiaoChenNeural', label: 'HsiaoChen (female)' },
+      { value: 'zh-TW-YunJheNeural', label: 'YunJhe (male)' },
+      { value: 'zh-TW-HsiaoYuNeural', label: 'HsiaoYu (female)' },
     ],
   },
   {
     value: 'zh-HK',
-    label: '中文（粤语，繁体）',
+    label: 'Chinese (Cantonese, Traditional)',
     children: [
-      { value: 'zh-HK-HiuMaanNeural', label: '晓敏 (女声)' },
-      { value: 'zh-HK-WanLungNeural', label: '云龙 (男声)' },
-      { value: 'zh-HK-HiuGaaiNeural', label: '晓佳 (女声)' },
+      { value: 'zh-HK-HiuMaanNeural', label: 'HiuMaan (female)' },
+      { value: 'zh-HK-WanLungNeural', label: 'WanLung (male)' },
+      { value: 'zh-HK-HiuGaaiNeural', label: 'HiuGaai (female)' },
     ],
   },
   {

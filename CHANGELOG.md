@@ -1,47 +1,46 @@
-# 更新日志 (Changelog)
+# Changelog
 
 ## [1.1.8] - 2025-12-10
 
 ### Features
 
-- 🌓设置添加灰色模式
+- 🌓 Added grayscale mode in settings
 
 ## [1.1.9] - 2025-12-10
 
 ### Features
 
-- 🎭设置添加伪装代码模式
+- 🎭 Added code disguise mode in settings
 
 ## [1.2.0] - 2025-12-18
 
 ### Features
 
-- 设置面板优化
+- Settings panel improvements
 
 ## [1.3.0] - 2026-05-19
 
 ### Features
 
-- 🖍️添加高亮
-- 🔖添加书签
-- 🌐翻译选中文本
--
+- 🖍️ Highlighting
+- 🔖 Bookmarks
+- 🌐 Translate selected text
 
 ## [1.3.5] - 2026-06-02
 
 ### Features
 
-- 📄支持txt文件
+- 📄 TXT file support
 
 ## [1.3.7] - 2026-06-10
 
 ### Features
 
-- 🎣侧边栏伪装
+- 🎣 Sidebar disguise
 
 ## [1.5.7] - 2026-12-07
 
 ### Fixes
 
-- 🌙侧边栏（暗色主题）中书籍正文颜色继承 VS Code 主题前景色，修复黑字在暗色背景下不可见
-- 🔗为书籍内容设置 `color-scheme`，暗色主题下链接颜色跟随主题
+- 🌙 Book text in the sidebar (dark theme) now follows the VS Code theme foreground color, fixing black text that was invisible on a dark background
+- 🔗 Book content sets `color-scheme`, so links follow the theme in dark mode

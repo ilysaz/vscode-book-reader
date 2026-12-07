@@ -9,14 +9,14 @@ import { SidebarBookListProvider } from './core/sidebar/sidebarBookListProvider'
 //https://github.com/aooiuu/any-reader.git
 //https://github.com/cteamx/Thief-Book-VSCode
 export function activate(context: vscode.ExtensionContext) {
-  console.log('🐟book reader🐟 已激活！')
+  console.log('🐟book reader🐟 activated!')
   const option = {
     webviewOptions: { retainContextWhenHidden: true, enableFindWidget: true },
   }
-  // 注册自定义书籍编辑器
+  // Register the custom book editor
   vscode.window.registerCustomEditorProvider('book-reader.openFile', new BookViewerProvider(context), option)
-  // 注册侧边栏阅读
+  // Register the sidebar reader
   vscode.window.registerWebviewViewProvider('bookReaderSidebar', new SidebarViewerProvider(context), option)
-  // 侧边栏书籍列表
+  // Sidebar book list
   SidebarBookListProvider.getInstance().initialize(context)
 }

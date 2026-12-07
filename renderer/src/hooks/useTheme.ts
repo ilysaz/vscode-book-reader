@@ -4,7 +4,7 @@ import { rendition, onReady } from './useRendition'
 import { isSidebar } from './useSidebar'
 import { saveConfig } from './useVscode'
 
-// ============ 工具函数 ============
+// ============ Utility functions ============
 const hexToRgba = (hex: string, opacity: number) => {
   if (hex.startsWith('rgba')) {
     return hex
@@ -37,7 +37,7 @@ const updateRgbaOpacity = (rgbaStr: string, opacity: number, decimals: number = 
   return `rgba(${parsed.r}, ${parsed.g}, ${parsed.b}, ${finalAlpha})`
 }
 
-// ============ 配置常量 ============
+// ============ Config constants ============
 const styles = getComputedStyle(document?.documentElement)
 
 const vscodeBackgroundColor = styles.getPropertyValue('--vscode-editor-background')
@@ -45,7 +45,8 @@ const vscodeTextColor = styles.getPropertyValue('--vscode-editor-foreground')
 const vscodeFontFamily = styles.getPropertyValue('--vscode-font-family').trim()
 const vscodeFontSize = parseFloat(styles.getPropertyValue('--vscode-font-size')) || 13
 
-// 读取 VS Code 主题变量（webview 注入到 :root）。延迟读取，保证主题切换后仍然拿到当前值。
+// Read VS Code theme variables (injected into :root by the webview). They are read lazily
+// so the current values are used even after the theme has been switched.
 const readVscodeVar = (name: string) =>
   getComputedStyle(document?.documentElement)
     .getPropertyValue(name)
@@ -71,8 +72,8 @@ const parseColor = (value: string): { r: number; g: number; b: number } | null =
   return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 }
 }
 
-// 是否暗色主题：优先用 VS Code 注入的 vscodeThemeKind，
-// 回退到按侧边栏背景亮度估算（浏览器预览时没有 vscodeThemeKind）。
+// Dark theme detection: prefer vscodeThemeKind injected by VS Code and fall back
+// to estimating from the sidebar background brightness (browser preview has no vscodeThemeKind).
 const isDarkTheme = () => {
   const kind = document?.body?.dataset?.vscodeThemeKind ?? ''
   if (kind) return kind.includes('dark')
@@ -109,8 +110,8 @@ const defaultTheme = {
   backgroundColor: '',
   writingMode: 'horizontal-tb',
   textAlign: '',
-  opacity: 100, //透明度
-  grayscale: false, //灰色模式
+  opacity: 100, // Opacity
+  grayscale: false, // Grayscale mode
 }
 type Theme = typeof defaultTheme
 
@@ -134,8 +135,8 @@ const getCSS = ({
     ? `${(vscodeFontSize * fontSize) / 100}px`
     : `${fontSize}%`
 
-  // 在侧边栏里书籍内容没有独立背景，书籍默认的黑色文字在暗色主题下不可见，
-  // 因此未设置自定义颜色时继承 VS Code 侧边栏的前景色。
+  // Book content has no background of its own in the sidebar, so the default black text is
+  // invisible on a dark theme. Fall back to the VS Code sidebar foreground unless a custom color is set.
   const effectiveTextColor = textColor || (isSidebar.value ? vscodeSidebarTextColor() : '')
   const colorScheme = isDarkTheme() ? 'dark' : 'light'
 
@@ -216,7 +217,7 @@ const updateThemeOpacity = (opacity: number) => {
   theme.value.textColor = updateRgbaOpacity(theme.value.textColor, opacity, 3)
 }
 
-// 主题为共享状态，监听和就绪回调只需在模块加载时注册一次。
+// The theme is shared state, so the watcher and the ready callback are registered once on module load.
 watch(theme, updatedTheme, {
   immediate: true,
   deep: true,

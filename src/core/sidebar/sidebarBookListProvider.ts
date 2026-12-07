@@ -4,15 +4,15 @@ import { BookViewerProvider } from '../bookViewerProvider'
 import { Store } from '../store'
 
 export interface Book {
-  /** 书籍ID */
+  /** Book ID */
   id: string
-  /** 书籍URL */
+  /** Book URL */
   uri?: vscode.Uri
-  /** 书籍的标题 */
+  /** Book title */
   title: string
-  /** 书籍的摘要 */
+  /** Book excerpt */
   excerpt?: string
-  /** 书籍的缩略图 */
+  /** Book thumbnail */
   imgUrl?: string
 }
 
@@ -61,7 +61,7 @@ export class TreeItem extends vscode.TreeItem {
 }
 
 /**
- * 侧边栏的书籍列表-树数据提供者
+ * Tree data provider for the sidebar book list
  */
 export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.TreeItem> {
   private static instance: SidebarBookListProvider
@@ -77,12 +77,12 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
 
   private _onDidChangeTreeData = new vscode.EventEmitter<vscode.TreeItem | undefined | null | void>()
 
-  // 当数据改变时，树视图会监听此事件
+  // The tree view listens to this event when the data changes
   onDidChangeTreeData = this._onDidChangeTreeData.event
 
   private folder: vscode.Uri | undefined
 
-  // 支持的电子书扩展名
+  // Supported ebook extensions
   private readonly supportedExtensions = [
     '.epub',
     '.mobi',
@@ -95,13 +95,13 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
     '.txt',
   ]
 
-  // 含 FB2 的压缩包使用复合扩展名，path.extname 只会返回 .zip
+  // FB2 archives use a compound extension; path.extname only returns .zip
   private readonly supportedCompoundExtensions = ['.fb2.zip']
 
   constructor() {
     const config = vscode.workspace.getConfiguration('book-reader')
     const savedFolderPath = config.get<string>('bookFolderPath')
-    const workspaceFolders = vscode.workspace.workspaceFolders // 获取工作区路径
+    const workspaceFolders = vscode.workspace.workspaceFolders // Workspace folders
     if (savedFolderPath) {
       this.folder = vscode.Uri.file(savedFolderPath)
       this.getBookList()
@@ -158,7 +158,7 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
       })
   }
 
-  /** 刷新树形书籍列表 */
+  /** Refresh the tree book list */
   getBookList() {
     this._onDidChangeTreeData.fire()
   }
@@ -181,7 +181,7 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
 
         if (type !== vscode.FileType.File) continue
 
-        // 检查扩展名是否支持；.fb2.zip 需要按复合扩展名单独判断
+        // Check the extension; .fb2.zip must be matched as a compound extension
         const lowerName = name.toLowerCase()
         const isSupported =
           this.supportedExtensions.includes(path.extname(lowerName)) ||
@@ -209,7 +209,7 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
         ),
       )
     } catch (error: unknown) {
-      console.error('读取书籍文件夹失败', error)
+      console.error('Failed to read the book folder', error)
       vscode.window.showErrorMessage(`Failed to read book directory: ${error}`)
       return []
     }
@@ -233,7 +233,7 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
         const panel = vscode.window.createWebviewPanel('bookReaderPanel', book.title, vscode.ViewColumn.Active)
         new BookViewerProvider(context).createBookPanel(book.uri, panel)
       }
-      // 开书后如果伪装开关已开，切换到假文件列表
+      // If disguise is enabled, switch to the fake file list after opening a book
     })
 
     const openBookInSidebarCmd = vscode.commands.registerCommand(
@@ -248,17 +248,17 @@ export class SidebarBookListProvider implements vscode.TreeDataProvider<vscode.T
           type: 'openBook',
           content: sliderWebview?.webview.asWebviewUri(book.uri).toString(),
         })
-        // 开书后如果伪装开关已开，切换到假文件列表
+        // If disguise is enabled, switch to the fake file list after opening a book
       },
     )
 
-    // 点击假文件 → 恢复真实书单
+    // Clicking a fake file restores the real book list
 
 
-    // 切换侧边栏伪装（假文件树 + 阅读器失焦清空）
+    // Toggle sidebar disguise (fake file tree + clear when the reader loses focus)
 
 
-    // 刷新文件列表
+    // Refresh the file list
     const refreshBookListCmd = vscode.commands.registerCommand('book-reader.refreshBookList', () => {
       this.getBookList()
       vscode.window.showInformationMessage('Book list refreshed')

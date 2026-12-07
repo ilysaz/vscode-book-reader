@@ -9,6 +9,6 @@ type ContentStore = {
 export const Store: ContentStore = {
   webviewMap: new Map(),
   sliderWebview: null,
-  // 正文和侧栏共用保存队列，避免旧配置覆盖新配置。
+  // The main view and the sidebar share one save queue so an older config cannot overwrite a newer one.
   configQueue: Promise.resolve(),
 }

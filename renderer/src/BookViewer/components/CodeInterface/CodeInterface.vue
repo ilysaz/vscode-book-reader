@@ -35,7 +35,7 @@ const { active, codeDisguise, codeLines } = useDisguise()
 }
 
 .disguise-code-interface {
-  /* 伪装代码界面主容器 */
+  /* Main container of the disguise code interface */
   position: fixed;
   top: 0;
   left: 0;
@@ -49,7 +49,7 @@ const { active, codeDisguise, codeLines } = useDisguise()
   overflow: hidden;
 }
 
-/* 主体内容区域，行号与代码内容使用浮动布局 */
+/* Content area: line numbers and code lay out side by side with floats */
 .disguise-main-content {
   display: block;
   height: 100%;
@@ -69,7 +69,7 @@ const { active, codeDisguise, codeLines } = useDisguise()
   box-sizing: border-box;
 }
 
-/* 行号区域 */
+/* Line numbers column */
 .disguise-line-numbers {
   width: 50px;
   border-right: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
@@ -81,7 +81,7 @@ const { active, codeDisguise, codeLines } = useDisguise()
   position: relative;
 }
 
-/* 代码内容区域 */
+/* Code content area */
 .disguise-code-content {
   width: calc(100% - 50px);
   padding: 8px 16px;
@@ -92,14 +92,14 @@ const { active, codeDisguise, codeLines } = useDisguise()
   white-space: pre-wrap;
 }
 
-/* 清除浮动 */
+/* Clear floats */
 .disguise-main-content::after {
   content: '';
   display: table;
   clear: both;
 }
 
-/* 行号样式 */
+/* Line number style */
 .disguise-line-number {
   display: block;
   height: 19px;
@@ -108,7 +108,7 @@ const { active, codeDisguise, codeLines } = useDisguise()
   position: relative;
 }
 
-/* 代码行样式 */
+/* Code line style */
 .disguise-code-line {
   line-height: 19px;
   min-height: 19px;
@@ -118,7 +118,7 @@ const { active, codeDisguise, codeLines } = useDisguise()
   position: relative;
 }
 
-/* VSCode 代码高亮伪装样式 */
+/* VS Code syntax highlighting disguise styles */
 .mtk1 {
   color: #d4d4d4;
 }

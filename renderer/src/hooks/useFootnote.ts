@@ -61,10 +61,12 @@ const isFootnoteReference = (anchor: Element) => {
   } catch {
     /* detached documents may not have computed styles */
   }
-  return /^(?:[\[［(（]?\d{1,4}[\]］)）]?|[①-⑳*†‡]+|注(?:释)?\s*\d{0,4})$/.test(anchor.textContent?.trim() ?? '')
+  // Footnote anchors: bracketed numbers (half- and full-width), circled numbers,
+  // or the CJK word for "note" followed by a number.
+  return /^(?:[\[\uFF3B(\uFF08]?\d{1,4}[\]\uFF3D)\uFF09]?|[\u2460-\u2473*†‡]+|\u6ce8(?:\u91ca)?\s*\d{0,4})$/.test(anchor.textContent?.trim() ?? '')
 }
 
-// 共用识别规则，脚注图片不参与普通图片的缩放、隐藏和预览。
+// Shared detection rules: footnote images are excluded from normal image zoom, hiding and preview.
 export const isFootnoteImage = (image: Element) => {
   const inline = image.closest(INLINE_NOTE_SELECTOR)
   if (inline && inlineNoteText(inline)) return true
@@ -96,7 +98,7 @@ const footnoteText = (target: any, allowUnmarked = false) => {
   }
   if (allowUnmarked || NOTE_ID.test(targetNode.id) || LEGACY_NOTE_TARGET_ID.test(targetNode.id)) {
     const container = targetNode.closest(BLOCK_SELECTOR)
-    // 不把以章节标题为目标的普通跳转扩展成整章浮窗。
+    // Do not expand an ordinary link targeting a chapter heading into a full-chapter overlay.
     if (container && !container.querySelector('h1, h2, h3, h4, h5, h6')) {
       return container.textContent?.replace(/\s+/g, ' ').trim() ?? ''
     }

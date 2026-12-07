@@ -160,7 +160,8 @@ const addBook = async (book: BookSource) => {
   const controller = new AbortController()
   fetchController = controller
 
-  // worker 与书籍内容并行加载，别串在整本书读完之后；失败只降级不阻断开书
+  // Load the worker in parallel with the book content instead of after the whole book is read;
+  // a failure only degrades the experience, it never blocks opening the book
   const pdfWorkerPromise = isPdf(book)
     ? import('./usePdfWorker')
       .then(({ preparePdfWorker }) => preparePdfWorker())
@@ -210,7 +211,7 @@ const addBook = async (book: BookSource) => {
     if (requestId === openRequestId) fetchController = null
   }
 }
-// addBook('/files/征服市场的人：西蒙斯传.epub')
+// addBook('/files/alice.epub')
 export default function useStore() {
   return { url, bookKey, bookInfo, addBook, removeBook, closeBook }
 }

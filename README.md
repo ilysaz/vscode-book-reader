@@ -11,9 +11,7 @@
 
 # Book Reader
 
-Support reading epub、mobi、azw3、pdf、fk8、fb2、fb2.zip、fbz、cbz、txt files in vscode.
-
-支持在vscode中阅读epub、mobi、azw3、pdf、fk8、fb2、fb2.zip、fbz、cbz、txt电子书。
+Support reading epub, mobi, azw3, pdf, fk8, fb2, fb2.zip, fbz, cbz and txt files in VS Code.
 
 ## Installation
 
@@ -49,7 +47,7 @@ codium --install-extension vscode-book-reader-<version>.vsix
 | Feature                      | **Description**                                                           |
 | ---------------------------- | ------------------------------------------------------------------------- |
 | **🔍Full-Text Search**       | Search across the entire book to find relevant sections.                  |
-| **🎨Customize Style**        | Adjust font、 colors 、backgroundColor...for a personalized experience.   |
+| **🎨Customize Style**        | Adjust font, colors, background color for a personalized experience.     |
 | **⌨️Page Navigation**        | Navigate pages using arrow keys (⬆️⬇️⬅️➡️) or WASD                        |
 | **🔁Scroll/Page View Modes** | Switch between scrolling or paginated reading modes,shortcut key:s        |
 | **👀view the image**         | View images and Download in the book                                      |

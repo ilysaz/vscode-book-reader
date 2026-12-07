@@ -14,13 +14,13 @@
         <el-form-item :label="t('voice.speed')">
             <el-slider v-model="ttsConfig.speed" :min="0.5" :max="2" :step="0.25" />
         </el-form-item>
-        <!-- Edge TTS 音色选择 -->
+        <!-- Edge TTS voice selection -->
         <el-form-item v-if="ttsConfig.engine === 'edge'" :label="t('voice.voice')">
             <el-cascader class="font-select" size="small" v-model="ttsConfig.edgeVoice" :options="edgeVoiceOptions"
                 :props="{ expandTrigger: 'hover', emitPath: false }" :show-all-levels="false" :teleported="false"
                 filterable :placeholder="t('voice.selectVoice')" />
         </el-form-item>
-        <!-- 系统 TTS 音色选择 -->
+        <!-- System TTS voice selection -->
         <el-form-item v-else :label="t('voice.voice')">
             <el-select class="font-select" size="small" v-model="ttsConfig.systemVoice">
                 <el-option v-for="(item, index) in systemVoiceList" :key="item.name" :label="item.name"

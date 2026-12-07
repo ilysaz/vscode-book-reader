@@ -42,7 +42,7 @@ onReady(async () => {
     if (current !== rendition.value || !bookInfo.value) return
 
     const { renderer } = current
-    // 分页章节首尾各有一个过渡空白页，其位置不能用于恢复阅读进度。
+    // Paginated chapters have a blank transition page at both ends; its position must not be used to restore progress.
     if (
       renderer.scrolled === false &&
       (renderer.page < 1 || renderer.page >= renderer.pages - 1)

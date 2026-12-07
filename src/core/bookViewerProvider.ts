@@ -13,9 +13,10 @@ const splitTranslationText = (text: string) => {
   const chunks: string[] = []
   let remaining = text.trim()
   while (remaining.length > TRANSLATION_CHUNK_LENGTH) {
-    // 避免在表情等字符的代理对中间切开。
+    // Avoid splitting surrogate pairs (emoji and other astral characters).
     const candidate = remaining.slice(0, TRANSLATION_CHUNK_LENGTH).replace(/[\uD800-\uDBFF]$/, '')
-    const boundary = candidate.match(/^[\s\S]*[\n。！？ ]/u)?.[0].length ?? 0
+    // Sentence boundaries: newline, space and the CJK terminators \u3002\uFF01\uFF1F.
+    const boundary = candidate.match(/^[\s\S]*[\n\u3002\uFF01\uFF1F ]/u)?.[0].length ?? 0
     const splitAt = boundary >= TRANSLATION_CHUNK_LENGTH / 2 ? boundary : candidate.length
     const chunk = remaining.slice(0, splitAt).trim()
     if (chunk) chunks.push(chunk)
@@ -150,7 +151,7 @@ export class BookViewerProvider implements vscode.CustomReadonlyEditorProvider {
         })
       }
     })
-    // 当面板关闭/销毁，从列表中移除
+    // Remove the panel from the list when it is closed or disposed
     webviewPanel.onDidDispose(() => {
       disposed = true
       Store.webviewMap.delete(bookKey)

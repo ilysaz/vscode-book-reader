@@ -17,7 +17,7 @@ function speedToRate(speed: number): string {
 
 type SpeechAudio = { audio: ArrayBuffer; words: { text: string; start: number }[] }
 
-const RATE_LIMIT_MESSAGE = 'Edge 语音请求过于频繁（HTTP 429），请稍后重试。'
+const RATE_LIMIT_MESSAGE = 'Edge TTS requests are rate limited (HTTP 429). Please try again later.'
 const AUDIO_CACHE_TTL_MS = 30000
 let rateLimitedUntil = 0
 const pendingAudio = new Map<string, Promise<SpeechAudio>>()
@@ -75,6 +75,6 @@ async function requestAudio(text: string, voice: string, speed: number): Promise
     }
 
     if (!chunks.length) throw new Error('Edge TTS returned no audio')
-    // 只发送本段音频的字节，避免传递 Buffer 底层内存池。
+    // Send only the bytes of this audio chunk instead of the whole underlying Buffer pool.
     return { audio: Uint8Array.from(Buffer.concat(chunks)).buffer, words }
 }

@@ -48,7 +48,7 @@ const flipPage = async (direction: Direction) => {
     (newRendition: any) => {
       if (!newRendition) return
 
-      // getRendition 可能在当前书页 load 完成后才回调，先补绑已加载的文档。
+      // getRendition may call back only after the current page has loaded, so bind to documents that are already loaded.
       const contents = newRendition.renderer?.getContents?.() ?? []
       for (const { doc } of contents) {
         if (doc) keyListener(doc, flipPage)

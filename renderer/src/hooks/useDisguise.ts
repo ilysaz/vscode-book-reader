@@ -104,7 +104,7 @@ export default function useDisguise() {
     for (let i = 0; i < lineCount.value; i++) {
       const line = generator()
       if (line) {
-        // 对生成的代码行进行特殊字符转换
+        // Convert special characters in the generated code line
         lines.push(line)
       }
     }
@@ -133,7 +133,7 @@ export default function useDisguise() {
 
   return { codeDisguise, alwaysDisguiseTabTitle, active, showBook, codeLines }
 }
-/** 文件类型映射表 */
+/** File type map */
 
 const FILE_TYPE_MAP = {
   'file_type_cheader.svg': {
@@ -298,25 +298,25 @@ const FILE_TYPE_MAP = {
   },
 }
 
-// 随机选择一个文件类型
+// Pick a random file type
 const finalTypes = Object.keys(FILE_TYPE_MAP)
 const randomIconFile = finalTypes[Math.floor(Math.random() * finalTypes.length)]
 const fileTypeInfo = FILE_TYPE_MAP[randomIconFile as keyof typeof FILE_TYPE_MAP]
 
 fileType.value = randomIconFile
 
-// 随机生成文件名
+// Generate a random file name
 const randomName = fileTypeInfo.names[Math.floor(Math.random() * fileTypeInfo.names.length)]
 const randomPrefix = fileTypeInfo.prefixes[Math.floor(Math.random() * fileTypeInfo.prefixes.length)]
 const randomExtension = fileTypeInfo.extensions[Math.floor(Math.random() * fileTypeInfo.extensions.length)]
 
-// 组合最终的文件名
+// Compose the final file name
 const fileName = `${randomPrefix}${randomName}${randomExtension}`
 
 const patternIndexes = new Map()
 
 /**
- * 获取下一个模式（按顺序循环）
+ * Get the next mode (cycles through the list)
  */
 const getNextPattern = <T>(fileType: string, patterns: T[]): T => {
   if (!patternIndexes.has(fileType)) {
@@ -326,14 +326,14 @@ const getNextPattern = <T>(fileType: string, patterns: T[]): T => {
   const currentIndex = patternIndexes.get(fileType)
   const pattern = patterns[currentIndex]
 
-  // 循环到下一个模式
+  // Cycle to the next mode
   patternIndexes.set(fileType, (currentIndex + 1) % patterns.length)
 
   return pattern
 }
 
 /**
- * 生成随机辅助方法
+ * Generate a random helper method
  */
 const randomChoice = <T>(array: T[]): T => {
   return array[Math.floor(Math.random() * array.length)]
@@ -487,7 +487,7 @@ const randomNumber = () => {
   return Math.floor(Math.random() * 1000) + 1
 }
 /**
- * JavaScript 代码生成器 - 返回带有高亮样式的HTML
+ * JavaScript code generator - returns HTML with highlight styles
  */
 const generateJavaScriptLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -525,7 +525,7 @@ const generateJavaScriptLine = (fileType: string): { c: string; v: string }[] =>
 }
 
 /**
- * TypeScript定义文件代码生成器 - 返回带有高亮样式的对象数组
+ * TypeScript definition file code generator - returns objects with highlight styles
  */
 const generateTypeScriptDefLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -556,7 +556,7 @@ const generateTypeScriptDefLine = (fileType: string): { c: string; v: string }[]
 }
 
 /**
- * C# 代码生成器 - 返回带有高亮样式的对象数组
+ * C# code generator - returns objects with highlight styles
  */
 const generateCSharpLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -592,7 +592,7 @@ const generateCSharpLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * CHeader 代码生成器 - 返回带有高亮样式的对象数组
+ * CHeader code generator - returns objects with highlight styles
  */
 const generateCHeaderLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -623,7 +623,7 @@ const generateCHeaderLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * CppHeader 代码生成器 - 返回带有高亮样式的对象数组
+ * CppHeader code generator - returns objects with highlight styles
  */
 const generateCppHeaderLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -656,7 +656,7 @@ const generateCppHeaderLine = (fileType: string): { c: string; v: string }[] => 
 }
 
 /**
- * SCSS 代码生成器 - 返回带有高亮样式的对象数组
+ * SCSS code generator - returns objects with highlight styles
  */
 const generateScssLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -697,7 +697,7 @@ const generateScssLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * Less 代码生成器 - 返回带有高亮样式的对象数组
+ * Less code generator - returns objects with highlight styles
  */
 const generateLessLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -737,7 +737,7 @@ const generateLessLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * HTML 代码生成器 - 返回带有高亮样式的对象数组
+ * HTML code generator - returns objects with highlight styles
  */
 const generateHtmlLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -776,7 +776,7 @@ const generateHtmlLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * JSON 代码生成器 - 返回带有高亮样式的对象数组
+ * JSON code generator - returns objects with highlight styles
  */
 const generateJsonLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -806,7 +806,7 @@ const generateJsonLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * XML 代码生成器 - 返回带有高亮样式的对象数组
+ * XML code generator - returns objects with highlight styles
  */
 const generateXmlLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -835,7 +835,7 @@ const generateXmlLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * Vue单文件组件代码生成器 - 返回带有高亮样式的对象数组
+ * Vue single-file component code generator - returns objects with highlight styles
  */
 const generateVueLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -874,7 +874,7 @@ const generateVueLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * XSL样式表代码生成器 - 返回带有高亮样式的对象数组
+ * XSL stylesheet code generator - returns objects with highlight styles
  */
 const generateXslLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -908,7 +908,7 @@ const generateXslLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * YAML 代码生成器 - 返回带有高亮样式的对象数组
+ * YAML code generator - returns objects with highlight styles
  */
 const generateYamlLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -944,7 +944,7 @@ const generateYamlLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * Markdown 代码生成器 - 返回带有高亮样式的对象数组
+ * Markdown code generator - returns objects with highlight styles
  */
 const generateMarkdownLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -961,8 +961,8 @@ const generateMarkdownLine = (fileType: string): { c: string; v: string }[] => {
       [{ c: 'mtk4', v: '> ' }, { c: 'mtk4', v: randomComment() }],
       [{ c: 'mtk1', v: '`' }, { c: 'mtk9', v: randomVariableName() }, { c: 'mtk1', v: '`' }],
       [{ c: 'mtk1', v: '``' }, { c: 'mtk9', v: randomVariableName() }, { c: 'mtk1', v: '``' }],
-      [{ c: 'mtk5', v: '[' }, { c: 'mtk1', v: randomComment() }, { c: 'mtk5', v: '](' }, { c: 'mtk11', v: '#链接' }, { c: 'mtk5', v: ')' }],
-      [{ c: 'mtk1', v: '![' }, { c: 'mtk1', v: randomComment() }, { c: 'mtk1', v: '](' }, { c: 'mtk11', v: '图片链接.jpg' }, { c: 'mtk1', v: ')' }],
+      [{ c: 'mtk5', v: '[' }, { c: 'mtk1', v: randomComment() }, { c: 'mtk5', v: '](' }, { c: 'mtk11', v: '#link' }, { c: 'mtk5', v: ')' }],
+      [{ c: 'mtk1', v: '![' }, { c: 'mtk1', v: randomComment() }, { c: 'mtk1', v: '](' }, { c: 'mtk11', v: 'image-link.jpg' }, { c: 'mtk1', v: ')' }],
       [{ c: 'mtk1', v: '| ' }, { c: 'mtk1', v: randomComment() }, { c: 'mtk1', v: ' | ' }, { c: 'mtk1', v: randomComment() }, { c: 'mtk1', v: ' |' }],
       [{ c: 'mtk1', v: '|---|---|' }],
       [{ c: 'mtk1', v: '| ' }, { c: 'mtk11', v: randomValue() }, { c: 'mtk1', v: ' | ' }, { c: 'mtk11', v: randomValue() }, { c: 'mtk1', v: ' |' }],
@@ -972,14 +972,14 @@ const generateMarkdownLine = (fileType: string): { c: string; v: string }[] => {
       [{ c: 'mtk8', v: '```' }, { c: 'mtk9', v: 'javascript' }],
       [{ c: 'mtk9', v: 'const' }, { c: 'mtk1', v: ' ' }, { c: 'mtk9', v: randomVariableName() }, { c: 'mtk1', v: ' = ' }, { c: 'mtk11', v: randomValue() }, { c: 'mtk1', v: ';' }],
       [{ c: 'mtk8', v: '```' }],
-      [{ c: 'mtk9', v: '@' }, { c: 'mtk1', v: '用户名' }],
-      [{ c: 'mtk5', v: '#️⃣ ' }, { c: 'mtk1', v: '标题' }]
+      [{ c: 'mtk9', v: '@' }, { c: 'mtk1', v: 'username' }],
+      [{ c: 'mtk5', v: '#️⃣ ' }, { c: 'mtk1', v: 'Title' }]
     ]
   return getNextPattern(fileType, patterns)
 }
 
 /**
- * LaTeX 代码生成器 - 返回带有高亮样式的对象数组
+ * LaTeX code generator - returns objects with highlight styles
  */
 const generateTexLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1018,7 +1018,7 @@ const generateTexLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * SQL 代码生成器 - 返回带有高亮样式的对象数组
+ * SQL code generator - returns objects with highlight styles
  */
 const generateSqlLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1047,7 +1047,7 @@ const generateSqlLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * PHP 代码生成器 - 返回带有高亮样式的对象数组
+ * PHP code generator - returns objects with highlight styles
  */
 const generatePhpLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1092,7 +1092,7 @@ const generatePhpLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * Ruby 代码生成器 - 返回带有高亮样式的对象数组
+ * Ruby code generator - returns objects with highlight styles
  */
 const generateRubyLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1144,7 +1144,7 @@ const generateRubyLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * Rust 代码生成器 - 返回带有高亮样式的对象数组
+ * Rust code generator - returns objects with highlight styles
  */
 const generateRustLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1214,7 +1214,7 @@ const generateRustLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * Rust工具链代码生成器 - 返回带有高亮样式的对象数组
+ * Rust toolchain code generator - returns objects with highlight styles
  */
 const generateRustToolchainLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1247,7 +1247,7 @@ const generateRustToolchainLine = (fileType: string): { c: string; v: string }[]
 }
 
 /**
- * Swift 代码生成器 - 返回带有高亮样式的对象数组
+ * Swift code generator - returns objects with highlight styles
  */
 const generateSwiftLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1302,7 +1302,7 @@ const generateSwiftLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * TypeScript 代码生成器 - 返回带有高亮样式的对象数组
+ * TypeScript code generator - returns objects with highlight styles
  */
 const generateTypeScriptLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1334,7 +1334,7 @@ const generateTypeScriptLine = (fileType: string): { c: string; v: string }[] =>
 }
 
 /**
- * Python 代码生成器 - 返回带有高亮样式的对象数组
+ * Python code generator - returns objects with highlight styles
  */
 const generatePythonLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1369,7 +1369,7 @@ const generatePythonLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * Java 代码生成器 - 返回带有高亮样式的对象数组
+ * Java code generator - returns objects with highlight styles
  */
 const generateJavaLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1405,7 +1405,7 @@ const generateJavaLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * C++ 代码生成器 - 返回带有高亮样式的对象数组
+ * C++ code generator - returns objects with highlight styles
  */
 const generateCppLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1442,7 +1442,7 @@ const generateCppLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * CSS 代码生成器 - 返回带有高亮样式的对象数组
+ * CSS code generator - returns objects with highlight styles
  */
 const generateCssLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1476,7 +1476,7 @@ const generateCssLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * Lua 代码生成器 - 返回带有高亮样式的对象数组
+ * Lua code generator - returns objects with highlight styles
  */
 const generateLuaLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1521,7 +1521,7 @@ const generateLuaLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * R 代码生成器 - 返回带有高亮样式的对象数组
+ * R code generator - returns objects with highlight styles
  */
 const generateRLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1558,7 +1558,7 @@ const generateRLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * PowerShell 代码生成器 - 返回带有高亮样式的对象数组
+ * PowerShell code generator - returns objects with highlight styles
  */
 const generatePowerShellLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1602,7 +1602,7 @@ const generatePowerShellLine = (fileType: string): { c: string; v: string }[] =>
 }
 
 /**
- * INI 代码生成器 - 返回带有高亮样式的对象数组
+ * INI code generator - returns objects with highlight styles
  */
 const generateIniLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1634,7 +1634,7 @@ const generateIniLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * 日志代码生成器 - 返回带有高亮样式的对象数组
+ * Log code generator - returns objects with highlight styles
  */
 const generateLogLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1664,7 +1664,7 @@ const generateLogLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * Git 代码生成器 - 返回带有高亮样式的对象数组
+ * Git code generator - returns objects with highlight styles
  */
 const generateGitLine = (fileType: string): { c: string; v: string }[] => {
   // prettier-ignore
@@ -1716,7 +1716,7 @@ const generateGitLine = (fileType: string): { c: string; v: string }[] => {
 }
 
 /**
- * 获取对应文件类型的代码生成器
+ * Get the code generator for a file type
  */
 const getCodeGenerator = (fileType: string) => {
   switch (fileType) {

@@ -36,7 +36,7 @@ watch(isSidebar, (val) => {
     document.body.classList.toggle('is-sidebar', val)
 }, { immediate: true })
 
-// 图片预览跟随全局灰度模式
+// The image preview follows the global grayscale mode
 watch(() => theme.value.grayscale, (val) => {
     document.body.classList.toggle('is-image-grayscale', val)
 }, { immediate: true })
