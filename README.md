@@ -38,9 +38,9 @@ code   --install-extension vscode-book-reader-<version>.vsix
 codium --install-extension vscode-book-reader-<version>.vsix
 ```
 
-## [Demo](https://jinhuan138.github.io/vscode-book-reader/)
+## Preview
 
-[![demo](https://raw.githubusercontent.com/jinhuan138/vscode-book-reader/master/renderer/public/image/preview.png)](https://jinhuan138.github.io/vscode-book-reader/)
+![Book Reader in the VS Code sidebar](https://raw.githubusercontent.com/ilysaz/vscode-book-reader/master/renderer/public/image/preview.png)
 
 ## Features
 

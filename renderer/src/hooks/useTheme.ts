@@ -139,11 +139,17 @@ const getCSS = ({
   // invisible on a dark theme. Fall back to the VS Code sidebar foreground unless a custom color is set.
   const effectiveTextColor = textColor || (isSidebar.value ? vscodeSidebarTextColor() : '')
   const colorScheme = isDarkTheme() ? 'dark' : 'light'
+  // `color-scheme: dark` makes the iframe canvas paint the UA default background (black),
+  // which would cover the transparent sidebar behind it, so the sidebar background color is
+  // inlined explicitly. The editor tab keeps its own page background from --book-background-color.
+  const canvasBackground =
+    backgroundColor || (isSidebar.value ? vscodeSidebarBackgroundColor() : '')
 
   return `
   @namespace epub "http://www.idpf.org/2007/ops";
   html {
     color-scheme: ${colorScheme};
+    ${canvasBackground ? `background-color: ${canvasBackground} !important;` : ''}
     filter: ${grayscale ? 'grayscale(100%)' : 'none'};
     --theme-text-color: ${effectiveTextColor};
     --theme-bg-color: ${backgroundColor};

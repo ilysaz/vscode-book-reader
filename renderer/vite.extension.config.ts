@@ -7,12 +7,6 @@ const projectRoot = path.resolve(rendererDir, '..')
 
 export default defineConfig({
   root: projectRoot,
-  css: {
-    preprocessorOptions: {
-      // JS-реализация sass вместо нативного dart-бинаря (см. vite.config.ts)
-      scss: { api: 'modern' },
-    },
-  },
   ssr: {
     noExternal: true,
     external: ['vscode'],
